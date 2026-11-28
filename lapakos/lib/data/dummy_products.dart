@@ -1,0 +1,88 @@
+import 'package:flutter/material.dart';
+
+import '../models/product.dart';
+
+/// Daftar produk preloved dummy yang realistis untuk anak kos & rumah tangga di Padang.
+const List<Product> dummyProducts = [
+  Product(
+    id: 'p1',
+    name: 'Kipas Angin Cosmos 12 Inch',
+    price: 95000,
+    condition: 'Mulus 95%',
+    location: 'Air Tawar, Padang',
+    category: ProductCategory.elektronik,
+    imageUrl: 'https://images.unsplash.com/photo-1585771724684-38269d6639fd?auto=format&fit=crop&w=600&q=80',
+    placeholderColor: Color(0xFFFBE9E7),
+  ),
+  Product(
+    id: 'p2',
+    name: 'Meja Belajar Lipat Minimalis',
+    price: 75000,
+    condition: 'Seperti Baru',
+    location: 'Limau Manis, Padang',
+    category: ProductCategory.kamar,
+    imageUrl: 'https://images.unsplash.com/photo-1518455027359-f3f8164ba6bd?auto=format&fit=crop&w=600&q=80',
+    placeholderColor: Color(0xFFFFF3E0),
+  ),
+  Product(
+    id: 'p3',
+    name: 'Sneakers Ventela Public Low',
+    price: 165000,
+    condition: 'Mulus 90%',
+    location: 'Nanggalo, Padang',
+    category: ProductCategory.sepatu,
+    imageUrl: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=600&q=80',
+    placeholderColor: Color(0xFFFCE4EC),
+  ),
+  Product(
+    id: 'p4',
+    name: 'Jaket Denim Oversize M',
+    price: 110000,
+    condition: 'Jarang Pakai',
+    location: 'Ulak Karang, Padang',
+    category: ProductCategory.pakaian,
+    imageUrl: 'https://images.unsplash.com/photo-1551537482-f2075a1d41f2?auto=format&fit=crop&w=600&q=80',
+    placeholderColor: Color(0xFFE8EAF6),
+  ),
+  Product(
+    id: 'p5',
+    name: 'Rice Cooker Miyako 1.2L',
+    price: 135000,
+    condition: 'Normal & Bersih',
+    location: 'Kuranji, Padang',
+    category: ProductCategory.elektronik,
+    imageUrl: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=600&q=80',
+    placeholderColor: Color(0xFFE0F2F1),
+  ),
+  Product(
+    id: 'p6',
+    name: 'Lampu Belajar LED Fleksibel',
+    price: 45000,
+    condition: 'Seperti Baru',
+    location: 'Air Tawar, Padang',
+    category: ProductCategory.kamar,
+    imageUrl: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=600&q=80',
+    placeholderColor: Color(0xFFFFF8E1),
+  ),
+  Product(
+    id: 'p7',
+    name: 'Sepatu Running Lokal Size 41',
+    price: 140000,
+    condition: 'Mulus 92%',
+    location: 'Lubuk Begalung, Padang',
+    category: ProductCategory.sepatu,
+    imageUrl: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614d3a?auto=format&fit=crop&w=600&q=80',
+    placeholderColor: Color(0xFFF3E5F5),
+  ),
+  Product(
+    id: 'p8',
+    name: 'Kemeja Flanel Kotak L',
+    price: 65000,
+    condition: 'Terawat',
+    location: 'Padang Barat, Padang',
+    category: ProductCategory.pakaian,
+    imageUrl: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=600&q=80',
+    placeholderColor: Color(0xFFEFEBE9),
+  ),
+];
+

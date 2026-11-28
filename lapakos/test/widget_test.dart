@@ -1,30 +1,32 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:lapakos/main.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Lapakos splash transitions to Home with bottom navigation',
+      (WidgetTester tester) async {
+    await tester.pumpWidget(const LapakosApp());
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    // Splash screen menampilkan brand LAPAKOS
+    expect(find.text('LAPAKOS'), findsOneWidget);
+    expect(find.text('Lapaknya Anak Kos • Padang'), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    // Tunggu transisi splash screen (2 detik) + animasi selesai
+    await tester.pump(const Duration(seconds: 2));
+    await tester.pumpAndSettle();
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    // Halaman Home dan 5 menu BottomNavigationBar tampil
+    expect(find.text('Halo, Anak Kos!'), findsOneWidget);
+    expect(find.text('Home'), findsOneWidget);
+    expect(find.text('Cari'), findsOneWidget);
+    expect(find.text('Jual'), findsOneWidget);
+    expect(find.text('Keranjang'), findsOneWidget);
+    expect(find.text('Profil'), findsOneWidget);
+
+    // Kategori produk tampil
+    expect(find.text('Elektronik'), findsOneWidget);
+    expect(find.text('Kamar'), findsOneWidget);
+    expect(find.text('Sepatu'), findsOneWidget);
+    expect(find.text('Pakaian'), findsOneWidget);
   });
 }

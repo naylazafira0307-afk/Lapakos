@@ -1,22 +1,23 @@
 import 'package:flutter/material.dart';
 
-/// Palet warna resmi aplikasi LAPAKOS.
+/// Palet warna resmi aplikasi LAPAKOS (Biru Tua & Aksen Oranye).
 class AppColors {
   AppColors._();
 
-  static const Color primary = Color(0xFF8E1B1B); // Maroon
-  static const Color secondary = Color(0xFFF8C56C); // Gold
-  static const Color background = Color(0xFFF7ECEA); // Cream
-  static const Color dark = Color(0xFF5B3E3E); // Dark brown-maroon
-  static const Color white = Color(0xFFFFFFFF); // White
+  static const Color primary = Color(0xFF0F294A); // Biru tua
+  static const Color primaryDark = Color(0xFF091B33); // Biru tua gelap
+  static const Color secondary = Color(0xFFF97316); // Aksen oranye
+  static const Color background = Color(0xFFF8FAFC); // Latar bersih minimalis
+  static const Color dark = Color(0xFF1E293B); // Slate gelap (teks utama)
+  static const Color white = Color(0xFFFFFFFF); // Putih
 
-  static const Color textMuted = Color(0xFF8A7272);
-  static const Color borderSoft = Color(0xFFEAD8D5);
-  static const Color surfaceTint = Color(0xFFFDF8F7);
-  static const Color success = Color(0xFF2E7D32);
+  static const Color textMuted = Color(0xFF64748B);
+  static const Color borderSoft = Color(0xFFE2E8F0);
+  static const Color surfaceTint = Color(0xFFF1F5F9);
+  static const Color success = Color(0xFF16A34A);
 }
 
-/// Konfigurasi tema utama LAPAKOS.
+/// Konfigurasi tema utama LAPAKOS menggunakan Material 3.
 class AppTheme {
   AppTheme._();
 
@@ -27,7 +28,7 @@ class AppTheme {
       secondary: AppColors.secondary,
       surface: AppColors.white,
       onPrimary: AppColors.white,
-      onSecondary: AppColors.dark,
+      onSecondary: AppColors.white,
       onSurface: AppColors.dark,
     );
 
@@ -41,12 +42,60 @@ class AppTheme {
         elevation: 0,
         scrolledUnderElevation: 0,
         centerTitle: false,
+        titleTextStyle: TextStyle(
+          fontSize: 20,
+          fontWeight: FontWeight.w700,
+          color: AppColors.dark,
+          letterSpacing: -0.3,
+        ),
       ),
       cardTheme: CardThemeData(
         color: AppColors.white,
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(18),
+          side: const BorderSide(color: AppColors.borderSoft),
+        ),
+      ),
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          backgroundColor: AppColors.primary,
+          foregroundColor: AppColors.white,
+          elevation: 0,
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+          textStyle: const TextStyle(
+            fontSize: 14,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ),
+      outlinedButtonTheme: OutlinedButtonThemeData(
+        style: OutlinedButton.styleFrom(
+          foregroundColor: AppColors.primary,
+          side: const BorderSide(color: AppColors.borderSoft),
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+      ),
+      inputDecorationTheme: InputDecorationTheme(
+        filled: true,
+        fillColor: AppColors.white,
+        border: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: AppColors.borderSoft),
+        ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: AppColors.borderSoft),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(14),
+          borderSide: const BorderSide(color: AppColors.primary, width: 1.5),
         ),
       ),
       textTheme: const TextTheme(
@@ -97,4 +146,3 @@ class AppTheme {
     );
   }
 }
-

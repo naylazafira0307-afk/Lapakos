@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
-import '../data/dummy_products.dart';
-import '../models/product.dart';
+import '../providers/product_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/category_selector.dart';
 import '../widgets/home_header.dart';
@@ -19,20 +19,6 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   final TextEditingController _searchController = TextEditingController();
-  ProductCategory _selectedCategory = ProductCategory.semua;
-  String _searchQuery = '';
-
-  List<Product> get _filteredProducts {
-    return dummyProducts.where((product) {
-      final matchesCategory = _selectedCategory == ProductCategory.semua ||
-          product.category == _selectedCategory;
-      final query = _searchQuery.trim().toLowerCase();
-      final matchesQuery = query.isEmpty ||
-          product.name.toLowerCase().contains(query) ||
-          product.location.toLowerCase().contains(query);
-      return matchesCategory && matchesQuery;
-    }).toList();
-  }
 
   @override
   void dispose() {
@@ -57,7 +43,8 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final products = _filteredProducts;
+    final productProvider = context.watch<ProductProvider>();
+    final products = productProvider.filteredProducts;
 
     return SafeArea(
       child: CustomScrollView(
@@ -76,11 +63,11 @@ class _HomeScreenState extends State<HomeScreen> {
                   SearchBarWidget(
                     controller: _searchController,
                     onChanged: (value) {
-                      setState(() => _searchQuery = value);
+                      context.read<ProductProvider>().setSearchQuery(value);
                     },
                     onClear: () {
                       _searchController.clear();
-                      setState(() => _searchQuery = '');
+                      context.read<ProductProvider>().clearSearch();
                     },
                   ),
                   const SizedBox(height: 18),
@@ -96,9 +83,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   ),
                   const SizedBox(height: 12),
                   CategorySelector(
-                    selectedCategory: _selectedCategory,
+                    selectedCategory: productProvider.selectedCategory,
                     onSelected: (category) {
-                      setState(() => _selectedCategory = category);
+                      context.read<ProductProvider>().selectCategory(category);
                     },
                   ),
                   const SizedBox(height: 22),

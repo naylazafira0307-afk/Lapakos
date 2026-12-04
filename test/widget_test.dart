@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:lapakos/main.dart';
 
 void main() {
-  testWidgets('Lapakos splash transitions to Home with bottom navigation',
+  testWidgets('Lapakos splash transitions to Home with 4 bottom navigation tabs',
       (WidgetTester tester) async {
     await tester.pumpWidget(const LapakosApp());
 
@@ -15,11 +15,10 @@ void main() {
     await tester.pump(const Duration(seconds: 2));
     await tester.pumpAndSettle();
 
-    // Halaman Home dan 5 menu BottomNavigationBar tampil
+    // Halaman Beranda dan 4 menu BottomNavigationBar tampil
     expect(find.text('Halo, Anak Kos!'), findsOneWidget);
-    expect(find.text('Home'), findsOneWidget);
-    expect(find.text('Cari'), findsOneWidget);
-    expect(find.text('Jual'), findsOneWidget);
+    expect(find.text('Beranda'), findsOneWidget);
+    expect(find.text('Katalog'), findsOneWidget);
     expect(find.text('Keranjang'), findsOneWidget);
     expect(find.text('Profil'), findsOneWidget);
 
